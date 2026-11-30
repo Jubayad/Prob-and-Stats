@@ -21,8 +21,8 @@ public class Doors{
                 lose++;
             }
         }
-        double ratio = (double) win / lose;                      //give the ratio of win to lose.
-        return ratio;
+        double winRate = (double) win / userInputNumbers;         //win rate is wins divided by the total number of games played.
+        return winRate;
         }
             
         public double changeDoor(int userInputNumbers){
@@ -33,22 +33,15 @@ public class Doors{
             for(int i=0; i < userInputNumbers; i++){
                 int randomPick = random.nextInt(3);            //choose one of the 3 doors randomly
 
-                if(randomPick == 1){                                 //if they picked the right door, they win and adds to counter
-                    win++;
-                }
-                else if(randomPick == 2 || randomPick == 3){         //if they chose either of the bad doors, they lose and adds to counter
-                    if (randomPick == 2){
-                        int randomPick2 = random.nextInt(door().length);
-                        if(randomPick2 == 3){
-                            lose++;
-                        }
-                        if(randomPick2 == 1){}
-                    }
+                if(door() [randomPick].equals("good")){        //if they start with a good door first, switching means they lose automatiaclly
                     lose++;
+                }
+                else{
+                    win++;                                     //if they chose a bad door first, hosts opens the other bad door and they win since good is left
                 }
             }
 
-            double ratio = (double) win / lose;
-            return ratio;
+            double winRate = (double) win / userInputNumbers;  //win rate is wins divided by the total number of games played.
+            return winRate;
     }
 }

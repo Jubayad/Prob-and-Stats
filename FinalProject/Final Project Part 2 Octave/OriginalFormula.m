@@ -2,7 +2,7 @@ classdef OriginalFormula
     methods (Static)
         function quadratic(lowerBound, upperBound, outputFile)   
             x = lowerBound:1:upperBound;                         % x starts from lower bound and goes to upper bound by increments of 1
-            y = x.^2 - 4 * x + 3;                                % Making the quadratic formula
+            y = x.^2 - 4 * x + 3;                                % Making the quadratic function
 
             DataHandler(x, y, outputFile);       % Saves the data to a CSV file
 
@@ -16,7 +16,7 @@ classdef OriginalFormula
 
         function sine(lowerBound, upperBound, outputFile)
             x = lowerBound:1:upperBound;                         % x starts from lower bound and goes to upper bound by increments of 1
-            y = -2 * sin(x) + 1;                                 % Making the sine formula
+            y = -2 * sin(x) + 1;                                 % Making the sine function
 
             DataHandler(x, y, outputFile);       % Saves the data to a CSV file
 
@@ -30,7 +30,7 @@ classdef OriginalFormula
 
         function absolute(lowerBound, upperBound, outputFile)
             x = lowerBound:1:upperBound;                         % x starts from lower bound and goes to upper bound by increments of 1
-            y = abs(x) - 2;                                      % Making the absolute formula
+            y = abs(x) - 2;                                      % Making the absolute function
 
             DataHandler(x, y, outputFile);       % Saves the data to a CSV file
 

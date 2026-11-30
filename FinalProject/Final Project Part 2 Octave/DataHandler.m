@@ -1,4 +1,4 @@
-function dataHandler(x, y, filename)
+function DataHandler(x, y, filename)
     fid = fopen(filename, 'w');                         % Opens the file and writes into it
     fprintf(fid, 'x,y\n');                              % Writes the header as x,y
     fprintf(fid, '%f,%f\n', [x(:) y(:)]');              % Writes the x,y coordinates pairs

@@ -17,6 +17,7 @@ public class StatsLibrary{
 
 
     public double getMedian(int[] userInputNumbers) {
+        userInputNumbers = userInputNumbers.clone();  //makes a copy and doesn't change the original
         boolean swap;
 
         for(int i = 0; i < userInputNumbers.length - 1; i++){           //bubble sort algorithm
@@ -47,7 +48,7 @@ public class StatsLibrary{
         int max = 0;
         for(int i = 0; i < userInputNumbers.length; i++){         //loop through the array
             int count = 0;                                        //create a count variable
-            for(int j = 0; j < userInputNumbers.length-1; j++){   //loop through the array for a specific value
+            for(int j = 0; j < userInputNumbers.length; j++){   //loop through the array for a specific value
                 if(userInputNumbers[i] == userInputNumbers[j]){   //if array value matches a certain value from array
                     count++;                                      //if amount matches than count increases
                 }
@@ -151,21 +152,23 @@ public class StatsLibrary{
     }
 
 
-    public boolean findDependent(int J, int K, int SampleSize){
-        return findProbabiltyAandB(J + K, SampleSize) == findProbabiltyA(J, SampleSize) * findProbabiltyB(J, SampleSize);   //Returns whether the two probabilties are dependent
+    public boolean findIndependent(int I, int J,int intersection, int SampleSize){
+        double probabilityAandB = findProbabiltyAandB(intersection, SampleSize);      //Probability A and B which uses the outcomes of A and B
+        double probabilityAtimesB = findProbabiltyA(I, SampleSize) * findProbabiltyB(J, SampleSize);  //Probability A times B
+        return Math.abs(probabilityAandB - probabilityAtimesB) < 0.000001;   //independent if Probability A and B is equal to Probability A times B.
     }
 
 
-    public boolean findIndependent(int J, int K, int SampleSize){
-        return !findDependent(J, K, SampleSize);                           //Returns whether the two probabilies are independent. Which is the opposite of dependent.
+    public boolean findDependent(int I, int J, int intersection, int SampleSize){
+        return !findIndependent(I, J,intersection, SampleSize);                           //Returns whether the two probabilies are dependent, which is the opposite of independent.
     }
 
 
-    public double getBinomialDistribution(int J, double K, double L, int M){
+    public double getBinomialDistribution(int J, double K, int M){
         BigInteger combination = getCombination(J, M);                     //Finding the combination
         double combinationToDouble = combination.doubleValue();            //Converting BigInteger value to a double
 
-        return combinationToDouble * Math.pow(K, L) * Math.pow(1-K, J-M);  //Finding 1-K to the J-M power.
+        return combinationToDouble * Math.pow(K, M) * Math.pow(1-K, J-M);  //Finding 1-K to the J-M power.
     }
 
 

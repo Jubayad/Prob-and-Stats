@@ -6,13 +6,14 @@ public class Mulligan{
     public ArrayList<String> deck(int pokemonCount, int trainerCount) {
         ArrayList<String> deck = new ArrayList<>();           //creating an arraylist that's called deck
         
-        int energyCount = 60 - pokemonCount - trainerCount;   //energy count will always be the remaining amount of cards left after subtracting from pokemon cards
+        int energyCount = 60 - pokemonCount - trainerCount;   //energy count will always be the remaining amount of cards left after subtracting from pokemon and trainer cards
 
         for(int j = 0; j < energyCount; j++){
                 deck.add("Energy");                         //inserting energy cards into the deck, totaling 60
             }
         
-        for(int i = 0; i < trainerCount; i++){                
+        for(int i = 0; i < trainerCount; i++){              //inserting trainer cards into the deck
+                deck.add("Trainer");              
         }
         
         for(int i = 0; i < pokemonCount ; i++){                     
@@ -38,7 +39,7 @@ public class Mulligan{
                 }
             }
 
-            if(pokemonCard == 0){                                                    //if there is no pokemon card, mulligen count increases
+            if(pokemonCard == 0){                                                    //if there is no pokemon card, mulligan count increases
                 mulligan++;
             }
         }

@@ -35,13 +35,13 @@ public class Brick {
             int energyCard = 0;
 
             for(int j = 0; j < 7; j++) {                                    //draw 7 cards into hand
-                if(shuffledDeck.get(j).equals("Pokemon")) {        //if there is an pokemon card in your hand, add to pokemonCard count
+                if(shuffledDeck.get(j).equals("Pokemon")) {        //if there is a pokemon card in your hand, add to pokemonCard count
                     pokemonCard++;
                 }
-                if(shuffledDeck.get(j).equals("Rare Candy")) {     //if there is an energy card in your hand, add it to trainerCard count
+                if(shuffledDeck.get(j).equals("Rare Candy")) {     //if there is a rare candy card in your hand, add it to trainerCard count
                     trainerCard++;
                 }
-                if(shuffledDeck.get(j).equals("Energy")) {         //if there is a pokemon card in your hand, add to energyCard count
+                if(shuffledDeck.get(j).equals("Energy")) {         //if there is an energy card in your hand, add to energyCard count
                     energyCard++;
                 }
             }

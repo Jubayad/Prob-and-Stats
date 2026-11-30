@@ -13,7 +13,7 @@ public class TrainerCard extends Card implements PlayCard {
 
     @Override
     public void play(){
-        System.out.println("You are using the " + this.getName() + "this does: " + this.getEffect());
+        System.out.println("You are using " + this.getName() + ", this does: " + this.getEffect());    
     }
 
 

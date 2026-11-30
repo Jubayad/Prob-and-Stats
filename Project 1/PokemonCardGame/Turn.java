@@ -16,7 +16,7 @@ public class Turn{
 
     //Creating the start method which starts the game by starting the turn logic
     public void StartGame(){
-        Scanner scanner = new Scanner(System.in);                          
+        Scanner scanner = RunGame.askUser;                          
 
         Card drawnCard = playerDeck.drawCard(player.getHand());            //Creates a variable in where drawnCard equals drawing a card to the players hand.
 
@@ -49,6 +49,7 @@ public class Turn{
                 }
                 else if (choice == 2){
                     attack();
+                    turnEnded = true;               //Attacking ends your turn
                 }
                 else if (choice == 3){
                     player.retreat();
@@ -97,7 +98,7 @@ public class Turn{
     //Method that attacks the opponents pokemon.
     public void attack(){
         if(opponent.getActivePokemon() != null){                       //Checks to see if the opponent has an active pokemon.
-            player.attack(opponent.getActivePokemon());                //Calls the opponents pokemon and attacks it.
+            player.attack(opponent);                //Calls the opponents pokemon and attacks it.
         }
         else{
             System.out.println("Your opponent has no active Pokemon in play.");

@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class Player extends Deck{
+public class Player {
     
     private ArrayList<Card> hand;                         //The player's hand of cards
     private ArrayList<Card> active = new ArrayList<>();   //Creating an active arraylist to hold the pokemon in the active slot.
@@ -11,7 +11,6 @@ public class Player extends Deck{
     private int prizeCardsDrawn = 0;                         //Creating a variable that keeps track of how many prize cards have been drawn.
 
     public Player(){
-        super(20, 12);          //Calling the deck constructer with preset values
         hand = new ArrayList<>();                         //Initializing the hand of player
     }
 
@@ -47,8 +46,7 @@ public class Player extends Deck{
     public void drawPrizeCards(Deck deck){
         for(int i = 0; i < 6; i++){                                     //Loops 6 times.
             
-            Card drawnCard = deck.drawCard(hand);                       //Creates a variable of drawing a card.
-            prizeCardsArray.add(drawnCard);                             //Adds the prize card into the prize pool from the deck.
+            deck.drawCard(prizeCardsArray);                             //Draws a card from the deck straight into the prize pool (not the hand).
         }
     }
     
@@ -65,7 +63,8 @@ public class Player extends Deck{
         return hand;
     }
 
-    public void attack(PokemonCard opponentActivePokemon){
+    public void attack(Player opponent){
+        PokemonCard opponentActivePokemon = opponent.getActivePokemon();      //Gets the opponents active pokemon.
         if(active.isEmpty()){                                                 //If theres no pokemon in the active slot
             System.out.println("No active Pokemon in play.");               //Prints a statement saying theres no active pokemon.
             return;
@@ -74,25 +73,41 @@ public class Player extends Deck{
         PokemonCard activePokemon = (PokemonCard) active.get(0);        //Creates a variable that gets the active pokemon from the active Arraylist.
         activePokemon.attack(opponentActivePokemon);                          //Attacking the opponents active pokemon.
 
-        if(opponentActivePokemon.getHp() <= 0){
-            System.out.println(opponentActivePokemon.getName() + " has been knocked out!");
-            addToDiscardPile(opponentActivePokemon);                          //The knocked out Pokemon will be sent to the discard pile.
+        if(opponentActivePokemon.getHp() > 0){                                //If the opponents pokemon is still standing, no prize card is taken.
+            return;
         }
 
+        System.out.println(opponentActivePokemon.getName() + " has been knocked out!");
+        opponent.knockOutActivePokemon();                                     //The knocked out Pokemon is sent to the opponent's discard pile.
+
         if(!prizeCardsArray.isEmpty()){
-            Card prizeCard = prizeCardsArray.remove(0);                 //Creating a variable that removes the top prize card from the arraylist.
+            Card prizeCard = prizeCardsArray.remove(0);                       //Creating a variable that removes the top prize card from the arraylist.
             hand.add(prizeCard);                                              //Adds the following prize card into the players hand.
-            System.out.println("You have drawn the prize card:  " + prizeCard.getName());
+            System.out.println("You have drawn the prize card: " + prizeCard.getName());
             prizeCardsDrawn++;                                                //Increasing the increament for amount of prize cards drawn.
 
             if(prizeCardsDrawn >= 3){                                         //If you have drawn 3 or more prize cards
                 System.out.println("You have drawn 3 prize cards by knocking out 3 of your opponents pokemon. You have won the game!"); //Prints a statement saying the player has won.
-                System.exit(0);                                        //Ends the game since you have won.
+                System.exit(0);                                               //Ends the game since you have won.
             }
-            
-            else{
-                System.out.println("No more prize cards remaining.");
-            }
+        }
+        else{
+            System.out.println("No more prize cards remaining.");
+        }
+    }
+
+    //Method that removes a knocked out active pokemon, sends it to the discard pile, and moves a bench pokemon up if there is one.
+    public void knockOutActivePokemon(){
+        if(active.isEmpty()){
+            return;
+        }
+
+        addToDiscardPile(active.remove(0));                                   //Removes the active pokemon and sends it to the discard pile.
+
+        if(!bench.isEmpty()){                                                 //If there is a pokemon on the bench
+            Card newActive = bench.remove(0);                                 //Takes the first pokemon from the bench
+            active.add(newActive);                                            //Moves it to the active slot
+            System.out.println(newActive.getName() + " has moved from the bench to the active slot.");
         }
     }
 
@@ -113,7 +128,7 @@ public class Player extends Deck{
 
     //Method that allows for an active pokemon to retreat and be moved to the bench if they have the corresponding amount of energy attached.
     public void retreat(){
-        Scanner askUser = new Scanner(System.in);                                         //Creating a scanner variable
+        Scanner askUser = RunGame.askUser;                                         //Creating a scanner variable
         
         if(active.isEmpty()){                                                             //If there aren't any pokemon in the active slot
             System.out.println("You don't have an active pokemon.");                    //Prints a statement saying you don't have any pokmeon in the active slot.
@@ -143,10 +158,11 @@ public class Player extends Deck{
             return;
         }
 
-        Card swapPokmeon = bench.get(choice);                                             //Creating a variable of the users pokemon choice.
+        Card swapPokmeon = bench.remove(choice);                                          //Takes the users pokemon choice off of the bench.
 
-        bench.add(activePokemon);                                                         //Adds the active pokemon to the bench array.
-        active.remove(0);                                                            //Removes the active pokemon from the arraylist.
+        active.remove(0);                                                                 //Removes the active pokemon from the arraylist.
+        active.add(swapPokmeon);                                                          //Puts the chosen pokemon into the active slot.
+        bench.add(activePokemon);                                                         //Adds the old active pokemon to the bench array.
 
         activePokemon.removeEnergy(retreatCost);                                          //Remove the amount of energy depending on the retreat cost.
         System.out.println("The pokemon: " + activePokemon.getName() + " has retreated and moved to the bench.");
@@ -172,7 +188,7 @@ public class Player extends Deck{
 
     //The purpose of this method in which it uses the card that the user wants.
     public void playCard(){
-        Scanner askUser = new Scanner(System.in);                               //Creating a askUser variable that takes in what User types to the System.
+        Scanner askUser = RunGame.askUser;                               //Creating a askUser variable that takes in what User types to the System.
 
         System.out.println("Play a card from your hand(Insert numbers): ");   //asking the player to pick which card to play from hand
         int decision = askUser.nextInt() - 1;                                   //creating a decision variable that keeps track of what number the user picked. Subtracting 1 from it to keep it index based counting.
@@ -204,7 +220,7 @@ public class Player extends Deck{
 
     //This method provides the logic in how a Pokemon card would interact with the field alongside energy cards being attached to it and trainer cards being effected by it.
     public void pokemonCardLogic(PokemonCard pokemonCard){
-        Scanner askUser = new Scanner(System.in);                               //Creating a askUser variable that takes in what User types to the System.
+        Scanner askUser = RunGame.askUser;                               //Creating a askUser variable that takes in what User types to the System.
 
         System.out.println("Where would you like to play your " + pokemonCard.getName() + "?"); //Asking user where they would like to put their pokemon in
         System.out.println("1. Active");                //Asking if user wants to play pokemon in active slot
@@ -213,6 +229,11 @@ public class Player extends Deck{
         int choice = askUser.nextInt();                   //Creating variable to keep track of users choice
 
         if(choice == 1){                                  //If users choice is 1 (active slot)
+            if(!active.isEmpty()){                                                        //Only one pokemon can be in the active slot.
+                System.out.println("You already have an active Pokemon. The card hasn't been played.");
+                hand.add(pokemonCard);                                                    //Returns the card to the hand.
+                return;
+            }
             System.out.println(pokemonCard.getName() + " has been placed to the active"); //Prints out a statement saying pokemons name has been added to active slot.
             active.add(pokemonCard);                                                      //Adds the pokemon to the active arraylist.
         }
@@ -237,12 +258,21 @@ public class Player extends Deck{
     //This method provides the logic in how trainer cards interract with the field. Whether they are activated onto a pokemon or just onto the field
     public void trainerCardLogic(TrainerCard trainerCard){
         trainerCard.play();                                     
-        System.out.println(trainerCard.getEffect());
+
+        if(trainerCard instanceof Potion){                                    //If the trainer card is a potion
+            if(!active.isEmpty()){                                            //Heals the active pokemon
+                ((Potion) trainerCard).usePotion((PokemonCard) active.get(0));
+            }
+            else{
+                System.out.println("No active Pokemon to heal. The card hasn't been played.");
+                hand.add(trainerCard);                                        //Returns the card to the hand.
+            }
+        }
     }
 
     //This method provides the logic in how the energy cards will be added to the pokmeon card. 
     public void energyCardLogic(EnergyCard energyCard){
-        Scanner askUser = new Scanner(System.in);                               //Creating a askUser variable that takes in what User types to the System.
+        Scanner askUser = RunGame.askUser;                               //Creating a askUser variable that takes in what User types to the System.
 
 
         if(bench.isEmpty() && active.isEmpty()){                    //If either the bench or active is empty, you can't put an energy card anywhere

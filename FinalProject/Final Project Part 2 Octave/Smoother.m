@@ -9,11 +9,7 @@ classdef Smoother
                 error('Window size must be at least 1');
             end
 
-            if windowSize == 1
-                ySmoothed = y;  % If window size is 1, return original data
-            else
-                ySmoothed = movmean(y, windowSize);              % Applies the moving average to the y values with the specified window size
-            end
+                ySmoothed = movmean(y, 2 * windowSize + 1);          % Averages windowSize points on each side
 
             DataHandler(x, ySmoothed, outputFile);               % Saves the smoothed data to a CSV file
 

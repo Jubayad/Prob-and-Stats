@@ -14,7 +14,7 @@ public class Smoother {
                 double sum = 0;                                            //Sum variable
                 int count = 0;                                             //Count variable
 
-                int start = Math.max(0, i - windowSize);                 //Finds the starting y value by subrating it from the window size
+                int start = Math.max(0, i - windowSize);                 //Finds the starting y value by subtracting it from the window size
                 int end = Math.min(points.size() - 1, i + windowSize);     //Finds the end values by adding it to the window size
 
                 for (int j = start; j <= end; j++) {                      //Loop through from the start to the end

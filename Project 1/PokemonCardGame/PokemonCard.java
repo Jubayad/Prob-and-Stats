@@ -3,7 +3,6 @@ import java.util.ArrayList;
 
 public class PokemonCard extends Card implements PlayCard{
 
-    private String name;
     private int hp;
     private int maxHp;
     private int attackDamage;
@@ -28,11 +27,11 @@ public class PokemonCard extends Card implements PlayCard{
 
     public void attack(PokemonCard target){
         if(attachedEnergy.size() >= 1){                                                 //If the pokemon has 1 or more energy attached to it.
-            System.out.println(this.name + "used " + this.attackName + "!");
+            System.out.println(this.getName() + " used " + this.attackName + "!");            
             target.takeDamage(this.attackDamage);
         }
         else{
-            System.out.println(this.name + "doesn't have enough energy to attack.");
+            System.out.println(this.getName() + " doesn't have enough energy to attack.");        
         }
     }
 
@@ -44,8 +43,8 @@ public class PokemonCard extends Card implements PlayCard{
             this.hp = 0;                            //Sets hp to 0 if goes below 0.
         }
 
-        System.out.println(this.name + "took " + damage + " damage! Remaining HP: " + this.hp); //Prints out stating who took damage and how much hp is left.
-    }
+        System.out.println(this.getName() + " took " + damage + " damage! Remaining HP: " + this.hp); //Prints out stating who took damage and how much hp is left.    
+        }
 
    
     //Creating a method where we override and use this method if we are calling the play method that's a Pokemon card.

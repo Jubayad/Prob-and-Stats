@@ -9,16 +9,11 @@ public class Deck {
     public Deck(int pokemonCount, int trainerCount) {
         
         deck = new ArrayList<>();                             //creating an arraylist that's called deck
-        int energyCount = 60 - pokemonCount - trainerCount;   //energy cards will always be the amount of cards subtracted by the amount of pokemon cards and trainer cards. Always totaling 60             
-        
-        while(energyCount + pokemonCount + trainerCount > 60){//if the amount of cards ever exceed 60, 
-            energyCount--;                                    //subtract energycards until it becomes 60
-        }
-        
-            addFourPokemonCards(pokemonCount);                //Add the amount of Pokemon cards depending on the Pokemon count
+        addFourPokemonCards(pokemonCount);                    //Add the amount of Pokemon cards depending on the Pokemon count (max 20, 4 of each)
 
-            addFourTrainerCards(trainerCount);                //Add the amount of Pokemon cards depending on the trainer count
-           
+        addFourTrainerCards(trainerCount);                    //Add the amount of trainer cards depending on the trainer count (max 4)
+
+        int energyCount = 60 - deck.size();                   //energy cards fill the rest of the deck so it always totals 60           
         for(int j = 0; j < energyCount; j++){
             deck.add(new EnergyCard("Energy", "Normal")); //inserting energy cards into the deck, all normal type.
         }   

@@ -12,7 +12,8 @@ public class TestStatsLibrary
         int sampleSize = 10;
         int favorableA = 4;
         int favorableB = 5;
-        int union = 2;
+        int intersection = 2;
+
 
         System.out.println("Mean: " + tester.getMean(userInputNumbers)); 
 
@@ -42,13 +43,13 @@ public class TestStatsLibrary
 
         System.out.println("Probability of B: " + tester.findProbabiltyB(favorableB, sampleSize));
 
-        System.out.println("Probability of A and B: " + tester.findProbabiltyAandB(union, sampleSize));
+        System.out.println("Probability of A and B: " + tester.findProbabiltyAandB(intersection, sampleSize));
 
-        System.out.println("Are A and B dependent? " + tester.findDependent(favorableA, favorableB, sampleSize));
+        System.out.println("Are A and B dependent? " + tester.findDependent(favorableA, favorableB, intersection, sampleSize));
 
-        System.out.println("Are A and B independent? " + tester.findIndependent(favorableA, favorableB, sampleSize));
+        System.out.println("Are A and B independent? " + tester.findIndependent(favorableA, favorableB, intersection, sampleSize));
 
-        System.out.println("Binomial Distribution P(X = 3): " + tester.getBinomialDistribution(5, 0.5, 0.0, 3));
+        System.out.println("Binomial Distribution P(X = 3): " + tester.getBinomialDistribution(5, 0.5, 3));
 
         System.out.println("Geometric Distribution P(X = 3): " + tester.getGeometricDistribution(3, 0.5));
 

@@ -8,11 +8,11 @@ public class Birthday {
         
 		for (int i = 0; i < A.size(); i++)                                              //Loops through the size of the array list.
 		{
-			union.add(A.get(i));                                                        //Adds the value of A to the union arraylist.
+			union.add(A.get(i));                                                        //Adds the value of A to the union arraylist
 		}
 		for (int i = 0; i < Subset.size(); i++)
 		{
-			union.add(Subset.get(i));                                                        //Adds the value of A to the union arraylist.
+			union.add(Subset.get(i));                                                   //Adds the value of Subset
 		}
 		
 		ArrayList<Integer> together = new ArrayList<Integer>();                         //Makes a new array list called together.
@@ -37,7 +37,7 @@ public class Birthday {
 			for (int j = 0; j < Subset.size(); j++)                                         //Loops through the size of the array list B.
 		
 			{
-				if (Subset.get(j) == A.get(i))                                              //If value of array list B matches array list A
+				if (Subset.get(j).equals(A.get(i)))                                              //If value of array list B matches array list A
 				{
 					intersect.add(Subset.get(j));                                           //Add the values to the intesect array list.
 				}

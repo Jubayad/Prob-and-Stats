@@ -7,8 +7,8 @@ public class GameSetup {
     private Deck player1Deck;
     private Deck player2Deck;
 
-    public void GameSetup(){
-        Scanner askUser = new Scanner(System.in);
+    public void setupGame(){
+        Scanner askUser = RunGame.askUser;
 
         System.out.println("How many Pokemon Cards for player 1: ");
         int pokemonCountPlayer1 = askUser.nextInt();
@@ -30,8 +30,8 @@ public class GameSetup {
 
         Mulligan mulligan = new Mulligan();
 
-        player1.startingHand(player1Deck, mulligan);
-        player2.startingHand(player2Deck, mulligan);
+        player1.startingGame(player1Deck, mulligan);
+        player2.startingGame(player2Deck, mulligan);
     }
 
 

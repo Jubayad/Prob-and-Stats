@@ -8,7 +8,7 @@ public class OriginalFormula {
         ArrayList<Point> points = new ArrayList<>();              //Creates a points array list
 
         for (int x = lowerBound; x <= upperBound; x++) {          //Loops from the lower bound to the upper bound
-            double y = Math.pow(x, 2) - 4 * x + 3;              //Uses the quadratic formula y = x^2 - 4x + 3
+            double y = Math.pow(x, 2) - 4 * x + 3;              //Uses the quadratic function y = x^2 - 4x + 3
             points.add(new Point(x, y));                          //Adds the x and y as a new point to the arraylist
         }
 
